@@ -1,6 +1,6 @@
 TATA TERTIB & KEBERSIHAN MESS PUTRA
 1. Piket Kebersihan Lingkungan Mess
-Waktu Pelaksanaan: Setiap hari pukul 05.00 – 08.30 WIB sesuai jadwal kelompok piket harian.
+Waktu Pelaksanaan: Setiap hari pukul 05.00 – 08.00 WIB sesuai jadwal kelompok piket harian.
 
 Area Tanggung Jawab Piket (Area Bersama):
 

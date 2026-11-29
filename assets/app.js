@@ -102,9 +102,9 @@ function itemPiket(hari) {
         judul: 'Piket Kebersihan',
         sub: 'Mess Putra',
         mulai: '05:00',
-        akhir: '08:30',
+        akhir: '08:00',
         menitMulai: menitDari('05:00'),
-        menitAkhir: menitDari('08:30'),
+        menitAkhir: menitDari('08:00'),
         orang: Array.isArray(orang) ? orang : []
     }];
 }
