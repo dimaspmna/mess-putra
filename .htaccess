@@ -1,10 +1,14 @@
-# Mess Putra - front controller
-Options -Indexes
-DirectoryIndex index.php
+# Mess Putra - front controller (Hostinger/Apache)
+Options -Indexes -MultiViews +FollowSymLinks
+DirectoryIndex index.php index.html
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
+
+    # Pastikan request tidak diarahkan ke file statis yang tidak diinginkan
+    RewriteCond %{REQUEST_URI} ^/index\.php$
+    RewriteRule ^index\.php$ / [R=301,L]
 
     # Blokir akses langsung ke file internal
     RewriteRule ^src/ - [F,L]
@@ -13,7 +17,12 @@ DirectoryIndex index.php
     # Lempar semua rute halaman ke index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ index.php [L]
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Fallback untuk beberapa konfigurasi Hostinger/LiteSpeed
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 /index.php
 </IfModule>
 
 <FilesMatch "^(jadwal|cache_sholat)\.json$">

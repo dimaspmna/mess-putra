@@ -25,8 +25,8 @@ $menu = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Mess Putra - Jadwal harian mess.">
-    <title>Mess Putra<?= $page !== 'home' && $page !== 'notfound' ? ' - ' . e($judul) : '' ?></title>
+    <meta name="description" content="Jadwal Mess Putra 2026/2027 - Preview Only">
+    <title>Jadwal Mess Putra 2026/2027 - Preview Only</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
