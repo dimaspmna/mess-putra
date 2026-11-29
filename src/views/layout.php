@@ -41,7 +41,7 @@ $menu = [
             }
         };
     </script>
-    <link rel="stylesheet" href="/assets/app.css">
+    <link rel="stylesheet" href="/assets/app.css?v=<?= filemtime(__DIR__ . '/../../assets/app.css') ?: '1' ?>">
 </head>
 <body class="min-h-screen bg-[#ffffff] text-[#0f172a] antialiased">
     <main class="mx-auto min-h-screen w-full max-w-[440px] bg-[#ffffff] pb-24">
@@ -91,6 +91,6 @@ $menu = [
     <?php if ($halamanApp): ?>
         <script>window.MESS_PUTRA = <?= json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script>
     <?php endif; ?>
-    <script src="/assets/app.js" defer></script>
+    <script src="/assets/app.js?v=<?= filemtime(__DIR__ . '/../../assets/app.js') ?: '1' ?>" defer></script>
 </body>
 </html>
