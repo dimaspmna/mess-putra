@@ -1,0 +1,96 @@
+<?php
+declare(strict_types=1);
+
+if (!defined('DIKOSTAN')) {
+    http_response_code(403);
+    exit;
+}
+
+$halamanApp = in_array($page, ['home', 'sholat', 'piket', 'masak'], true);
+$halamanNav = in_array($page, ['home', 'sholat', 'piket', 'masak', 'rules'], true);
+$payload = $halamanApp ? data_halaman($page, jadwal_data()) : null;
+$tanggalTampil = $payload['tanggalIndonesia'] ?? tanggal_indonesia(new DateTimeImmutable('now'));
+
+$menu = [
+    ['kunci' => 'home',   'label' => 'Semua',  'url' => '/',       'ikon' => 'semua'],
+    ['kunci' => 'piket',  'label' => 'Piket',  'url' => '/piket',  'ikon' => 'piket'],
+    ['kunci' => 'sholat', 'label' => 'Sholat', 'url' => '/sholat', 'ikon' => 'sholat'],
+    ['kunci' => 'masak',  'label' => 'Masak',  'url' => '/masak',  'ikon' => 'masak'],
+    ['kunci' => 'rules',  'label' => 'Rules',  'url' => '/rules',  'ikon' => 'rules'],
+];
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Mess Putra - Jadwal harian mess.">
+    <title>Mess Putra<?= $page !== 'home' && $page !== 'notfound' ? ' - ' . e($judul) : '' ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+                    colors: { accent: '#ff5900' }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body class="min-h-screen bg-[#ffffff] text-[#0f172a] antialiased">
+    <main class="mx-auto min-h-screen w-full max-w-[440px] bg-[#ffffff] pb-24">
+        <header class="bg-[#ff5900] px-4 py-3 text-white">
+            <div class="flex items-center justify-between gap-3">
+                <p class="text-[16px] font-semibold leading-tight text-white">Mess Putra</p>
+                <p id="jam-live" class="text-[14px] font-semibold leading-none tabular-nums text-white">--:--:--</p>
+            </div>
+            <p class="mt-1 text-[12px] text-white/90"><?= e($tanggalTampil) ?></p>
+        </header>
+
+        <section class="px-4 pt-4">
+            <?php if ($halamanApp): ?>
+                <div id="app"></div>
+            <?php elseif ($page === 'rules'): ?>
+                <?php require __DIR__ . '/rules.php'; ?>
+            <?php elseif ($page === 'login'): ?>
+                <?php require __DIR__ . '/login.php'; ?>
+            <?php else: ?>
+                <?php require __DIR__ . '/notfound.php'; ?>
+            <?php endif; ?>
+        </section>
+
+        <?php if (in_array($page, ['home', 'sholat'], true)): ?>
+            <p class="px-4 pt-5 text-center text-[11px] text-[#64748B]">
+                Panjalu, Ciamis ·
+                <?= in_array($payload['sumberSholat'], ['api', 'api-harian'], true) ? 'Jadwal sholat Kemenag' : 'Jam sholat cadangan' ?>
+            </p>
+        <?php endif; ?>
+    </main>
+
+    <?php if ($halamanNav): ?>
+    <nav class="fixed bottom-0 left-1/2 z-30 w-full max-w-[440px] -translate-x-1/2 border-t border-[#e2e8f0] bg-[#ffffff]">
+        <div class="grid grid-cols-5">
+            <?php foreach ($menu as $item): ?>
+                <?php $aktif = $page === $item['kunci']; ?>
+                <a href="<?= e($item['url']) ?>"
+                   class="flex flex-col items-center gap-1 py-2.5 transition <?= $aktif ? 'text-[#ff5900]' : 'text-[#64748b] hover:text-[#0f172a]' ?>">
+                    <?= ikon($item['ikon'], 'h-[20px] w-[20px]') ?>
+                    <span class="text-[11px] font-medium"><?= e($item['label']) ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </nav>
+    <?php endif; ?>
+
+    <?php if ($halamanApp): ?>
+        <script>window.MESS_PUTRA = <?= json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script>
+    <?php endif; ?>
+    <script src="/assets/app.js" defer></script>
+</body>
+</html>

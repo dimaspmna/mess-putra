@@ -1,0 +1,266 @@
+{
+    "pengaturan": {
+        "zona_waktu": "Asia/Jakarta",
+        "admin": {
+            "username": "admin",
+            "password_hash": "$2y$12$yVG.WZR9eSPcPOr34g5n6ugQsv.YV/1GC3uiuYG6mI53mbjz58bgK"
+        }
+    },
+    "wilayah_sholat": {
+        "id": "1207",
+        "nama": "Kabupaten Ciamis",
+        "keterangan": "Kecamatan Panjalu, Kabupaten Ciamis, Jawa Barat"
+    },
+    "fallback_jam_sholat": {
+        "subuh": "04:29",
+        "dzuhur": "11:47",
+        "ashar": "15:09",
+        "maghrib": "17:47",
+        "isya": "19:01"
+    },
+    "jadwal": {
+        "adzan": {
+            "Senin": {
+                "Subuh": "Arya",
+                "Dzuhur": "Siswa PKL TKJ",
+                "Ashar": "Siswa PKL TKJ",
+                "Magrib": "Gani",
+                "Isya": "Zaka"
+            },
+            "Selasa": {
+                "Subuh": "Arva",
+                "Dzuhur": "Siswa PKL TKJ",
+                "Ashar": "Siswa PKL TKJ",
+                "Magrib": "Arvan",
+                "Isya": "Rizki"
+            },
+            "Rabu": {
+                "Subuh": "Lutfi",
+                "Dzuhur": "Siswa PKL TKJ",
+                "Ashar": "Siswa PKL TKJ",
+                "Magrib": "Angga",
+                "Isya": "Faishal"
+            },
+            "Kamis": {
+                "Subuh": "Gani",
+                "Dzuhur": "Siswa PKL TKJ",
+                "Ashar": "Siswa PKL TKJ",
+                "Magrib": "Fadhly",
+                "Isya": "Gifar"
+            },
+            "Jumat": {
+                "Subuh": "Arvan",
+                "Dzuhur": "-",
+                "Ashar": "Siswa PKL TKJ",
+                "Magrib": "Zaka",
+                "Isya": "Arya"
+            },
+            "Sabtu": {
+                "Subuh": "Angga",
+                "Dzuhur": "Siswa PKL TKJ",
+                "Ashar": "Siswa PKL TKJ",
+                "Magrib": "Rizki",
+                "Isya": "Arva"
+            },
+            "Minggu": {
+                "Subuh": "Fadhly",
+                "Dzuhur": "Siswa PKL TKJ",
+                "Ashar": "Siswa PKL TKJ",
+                "Magrib": "Faishal",
+                "Isya": "Lutfi"
+            }
+        },
+        "imam": {
+            "Senin": {
+                "Subuh": "Dimas",
+                "Dzuhur": "Azmi",
+                "Ashar": "Albar",
+                "Magrib": "Sandi",
+                "Isya": "Dimas"
+            },
+            "Selasa": {
+                "Subuh": "Dimas",
+                "Dzuhur": "Dimas",
+                "Ashar": "Albar",
+                "Magrib": "Azmi",
+                "Isya": "Albar"
+            },
+            "Rabu": {
+                "Subuh": "Dimas",
+                "Dzuhur": "Albar",
+                "Ashar": "Dimas",
+                "Magrib": "Azmi",
+                "Isya": "Zaka"
+            },
+            "Kamis": {
+                "Subuh": "Dimas",
+                "Dzuhur": "Dimas",
+                "Ashar": "Dimas",
+                "Magrib": "Sandi",
+                "Isya": "Billy"
+            },
+            "Jumat": {
+                "Subuh": "Dimas",
+                "Dzuhur": "-",
+                "Ashar": "Albar",
+                "Magrib": "Dafi",
+                "Isya": "Billy"
+            },
+            "Sabtu": {
+                "Subuh": "Dimas",
+                "Dzuhur": "Azmi",
+                "Ashar": "Dimas",
+                "Magrib": "Sandi",
+                "Isya": "Azmi"
+            },
+            "Minggu": {
+                "Subuh": "Dimas",
+                "Dzuhur": "Albar",
+                "Ashar": "Azmi",
+                "Magrib": "Dimas",
+                "Isya": "Sandi"
+            }
+        },
+        "piket": {
+            "Senin": [
+                "Dimas",
+                "Gani",
+                "Zaka"
+            ],
+            "Selasa": [
+                "Albar",
+                "Arya",
+                "Arvan"
+            ],
+            "Rabu": [
+                "Azmi",
+                "Rizki",
+                "Arva"
+            ],
+            "Kamis": [
+                "Sandi",
+                "Angga",
+                "Faishal"
+            ],
+            "Jumat": [
+                "Billy",
+                "Lutfi",
+                "Fadlhy"
+            ],
+            "Sabtu": [
+                "Dafi",
+                "Dimas",
+                "Sandi",
+                "Siswa PKL yg tidak libur"
+            ],
+            "Minggu": [
+                "Albar",
+                "Azmi",
+                "Billy",
+                "Siswa PKL yg tidak libur"
+            ]
+        },
+        "masak": {
+            "Senin": {
+                "kelompok": 1,
+                "ketua": "Zaka",
+                "anggota": [
+                    "Gani",
+                    "Arya",
+                    "Arvan",
+                    "Rizki"
+                ]
+            },
+            "Selasa": {
+                "kelompok": 2,
+                "ketua": "Angga",
+                "anggota": [
+                    "Arva",
+                    "Faishal",
+                    "Lutfi",
+                    "Fadhly"
+                ]
+            },
+            "Rabu": {
+                "kelompok": 1,
+                "ketua": "Zaka",
+                "anggota": [
+                    "Gani",
+                    "Arya",
+                    "Arvan",
+                    "Rizki"
+                ]
+            },
+            "Kamis": {
+                "kelompok": 2,
+                "ketua": "Angga",
+                "anggota": [
+                    "Arva",
+                    "Faishal",
+                    "Lutfi",
+                    "Fadhly"
+                ]
+            },
+            "Jumat": {
+                "kelompok": 1,
+                "ketua": "Zaka",
+                "anggota": [
+                    "Gani",
+                    "Arya",
+                    "Arvan",
+                    "Rizki"
+                ]
+            },
+            "Sabtu": {
+                "kelompok": 2,
+                "ketua": "Angga",
+                "anggota": [
+                    "Arva",
+                    "Faishal",
+                    "Lutfi",
+                    "Fadhly"
+                ]
+            },
+            "Minggu": {
+                "kelompok": 1,
+                "ketua": "Zaka",
+                "anggota": [
+                    "Gani",
+                    "Arya",
+                    "Arvan",
+                    "Rizki"
+                ]
+            }
+        },
+        "masak_nasi": {
+            "Senin": [
+                "Gani",
+                "Zaka"
+            ],
+            "Selasa": [
+                "Arya",
+                "Arvan"
+            ],
+            "Rabu": [
+                "Rizki",
+                "Arva"
+            ],
+            "Kamis": [
+                "Angga",
+                "Faishal"
+            ],
+            "Jumat": [
+                "Lutfi",
+                "Fadhly"
+            ],
+            "Sabtu": [
+                "Rizki",
+                "Gani"
+            ],
+            "Minggu": [
+                "Zaka",
+                "Arya"
+            ]
+        }
+    }
+}

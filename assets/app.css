@@ -1,0 +1,49 @@
+:root {
+    color-scheme: light;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.tabular-nums,
+time,
+[data-time] {
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+    animation: fade-up 0.2s ease both;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: none;
+}
+
+button {
+    font: inherit;
+}

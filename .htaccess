@@ -1,0 +1,27 @@
+# Mess Putra - front controller
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Blokir akses langsung ke file internal
+    RewriteRule ^src/ - [F,L]
+    RewriteRule ^(jadwal|cache_sholat)\.json$ - [F,L]
+
+    # Lempar semua rute halaman ke index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<FilesMatch "^(jadwal|cache_sholat)\.json$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
