@@ -194,14 +194,14 @@ function badge(status) {
 
 function cardClass(status) {
     if (status === 'ongoing') return 'border-[#bfdbfe] bg-[#f8fbff]';
-    if (status === 'passed') return 'border-[#bbf7d0] bg-[#f7fdf9]';
+    if (status === 'passed') return 'border-[#e2e8f0] bg-[#ffffff]';
     if (status === 'akan_datang') return 'border-[#fed7aa] bg-[#fffaf5]';
     return 'border-[#e2e8f0] bg-[#ffffff]';
 }
 
 function teksClass(status, utama) {
     if (status === 'ongoing') return utama ? 'text-[#1e40af]' : 'text-[#2563eb]';
-    if (status === 'passed') return utama ? 'text-[#166534]' : 'text-[#15803d]';
+    if (status === 'passed') return utama ? 'text-[#334155]' : 'text-[#64748b]';
     if (status === 'akan_datang') return utama ? 'text-[#9a3412]' : 'text-[#c2410c]';
     return utama ? 'text-[#334155]' : 'text-[#64748b]';
 }
@@ -218,24 +218,24 @@ function renderCard(item, hari, labelHari) {
     let isi = '';
 
     if (item.tipe === 'sholat') {
-        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed">'
-            + '<p class="font-medium ' + teksClass(status, true) + '">Muadzin: ' + esc(item.muadzin || '-') + '</p>'
-            + '<p class="font-medium ' + teksClass(status, true) + '">Imam: ' + esc(item.imam || '-') + '</p>'
+        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed ' + teksClass(status, false) + '">'
+            + '<p>Muadzin: <span class="font-semibold ' + teksClass(status, true) + '">' + esc(item.muadzin || '-') + '</span></p>'
+            + '<p>Imam: <span class="font-semibold ' + teksClass(status, true) + '">' + esc(item.imam || '-') + '</span></p>'
             + '</div>';
     } else if (item.tipe === 'piket') {
         const orang = (item.orang || []).filter(Boolean);
-        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed">'
-            + '<p class="font-medium ' + teksClass(status, true) + '">' + esc(orang.length ? orang.join(', ') : '-') + '</p>'
+        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed ' + teksClass(status, false) + '">'
+            + '<p><span class="font-semibold ' + teksClass(status, true) + '">' + esc(orang.length ? orang.join(', ') : '-') + '</span></p>'
             + '</div>';
     } else if (item.tipe === 'masak') {
         const anggota = (item.anggota || []).filter(Boolean);
         const nasi = (item.nasi || []).filter(Boolean);
-        const ketua = item.ketua || '-';
-        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed">'
+        const ketua = item.ketua || '';
+        const semuaAnggota = [ketua].concat(anggota).filter(Boolean);
+        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed ' + teksClass(status, false) + '">'
             + '<p class="font-semibold ' + teksClass(status, true) + '">' + esc(item.sub || 'Kelompok') + '</p>'
-            + '<p class="font-medium ' + teksClass(status, true) + '">' + esc(ketua) + ' - Ketua</p>'
-            + '<p class="font-medium ' + teksClass(status, true) + '">' + esc(anggota.length ? anggota.join(', ') : '-') + ' - Anggota</p>'
-            + '<p class="pt-1 font-medium ' + teksClass(status, true) + '">Masak Nasi: ' + esc(nasi.length ? nasi.join(' dan ') : '-') + '</p>'
+            + '<p>Anggota: <span class="font-semibold ' + teksClass(status, true) + '">' + esc(semuaAnggota.length ? semuaAnggota.join(', ') : '-') + '</span></p>'
+            + '<p class="pt-1">Masak Nasi: <span class="font-semibold ' + teksClass(status, true) + '">' + esc(nasi.length ? nasi.join(' dan ') : '-') + '</span></p>'
             + '</div>';
     }
 

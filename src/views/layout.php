@@ -48,7 +48,7 @@ $menu = [
         <header class="bg-[#ff5900] px-4 py-3 text-white">
             <div class="flex items-center justify-between gap-3">
                 <p class="text-[16px] font-semibold leading-tight text-white">Mess Putra</p>
-                <p id="jam-live" class="text-[14px] font-semibold leading-none tabular-nums text-white">--:--:--</p>
+                <p id="jam-live" class="text-[20px] font-bold leading-none tabular-nums text-white">--:--:--</p>
             </div>
             <p class="mt-1 text-[12px] text-white/90"><?= e($tanggalTampil) ?></p>
         </header>
