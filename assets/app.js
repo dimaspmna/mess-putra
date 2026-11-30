@@ -230,31 +230,36 @@ function menitMenuju(item, hari) {
  * Opsi besokSetelahMenit dipakai piket: besok baru diberitahu setelah jam tersebut.
  */
 function jadwalAktif(itemsHariIni, itemsBesok, opsi = {}) {
-    const hasil = itemsHariIni
+    // Saat ada jadwal yang sedang berlangsung, hanya jadwal-jadwal itulah yang
+    // ditampilkan. Jadwal berikutnya muncul setelah semuanya selesai.
+    const berlangsung = itemsHariIni
         .filter(item => state.menit >= item.menitMulai && state.menit < item.menitAkhir)
         .map(item => ({ item, hari: HAL.hariIni, status: 'ongoing', sisa: 0 }));
+    if (berlangsung.length > 0) {
+        return berlangsung;
+    }
 
     const berikutnyaHariIni = itemsHariIni.find(item => item.menitMulai > state.menit);
     if (berikutnyaHariIni) {
-        hasil.push({
+        return [{
             item: berikutnyaHariIni,
             hari: HAL.hariIni,
             status: 'akan_datang',
             sisa: berikutnyaHariIni.menitMulai - state.menit
-        });
-    } else {
-        const ambilBesok = state.menit >= (opsi.besokSetelahMenit ?? 0);
-        if (ambilBesok && itemsBesok.length > 0) {
-            hasil.push({
-                item: itemsBesok[0],
-                hari: hariBesok(),
-                status: 'akan_datang',
-                sisa: menitMenuju(itemsBesok[0], hariBesok())
-            });
-        }
+        }];
     }
 
-    return hasil.slice(0, 3);
+    const ambilBesok = state.menit >= (opsi.besokSetelahMenit ?? 0);
+    if (ambilBesok && itemsBesok.length > 0) {
+        return [{
+            item: itemsBesok[0],
+            hari: hariBesok(),
+            status: 'akan_datang',
+            sisa: menitMenuju(itemsBesok[0], hariBesok())
+        }];
+    }
+
+    return [];
 }
 
 function badge(status) {
@@ -329,14 +334,41 @@ function renderAktif(entries) {
     const utama = entries[0];
     const statusTeks = utama ? (utama.status === 'ongoing' ? 'Berlangsung' : 'Akan Datang') : '';
     const judul = utama ? 'Jadwal ' + statusTeks + ' (' + utama.hari + ')' : 'Jadwal Aktif';
-    const isi = entries.length
-        ? '<div class="space-y-3">' + entries.map(entry => renderCard(entry.item, entry.hari, entry.status)).join('') + '</div>'
-        : '<div class="rounded-2xl border border-dashed border-[#dfe5ec] bg-white/70 px-4 py-6 text-center text-[12px] text-[#64748b]">Belum ada jadwal aktif hari ini.</div>';
+    const warnaDot = utama && utama.status === 'ongoing' ? 'bg-[#3b82f6]' : 'bg-[#f97316]';
+    const kartu = entries.map(entry => renderCard(entry.item, entry.hari, entry.status));
+
+    let isi = '';
+    if (!kartu.length) {
+        isi = '<div class="rounded-2xl border border-dashed border-[#dfe5ec] bg-white/70 px-4 py-6 text-center text-[12px] text-[#64748b]">Belum ada jadwal aktif hari ini.</div>';
+    } else if (kartu.length > 1) {
+        isi = '<div class="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-1" data-slider="aktif" data-dot-warna="' + warnaDot + '">'
+            + kartu.map(html => '<div class="w-full shrink-0 snap-center" data-slide-item>' + html + '</div>').join('')
+            + '</div>'
+            + '<div class="mt-2.5 flex items-center justify-center gap-1.5" data-dots="aktif">'
+            + kartu.map((_, i) => '<button type="button" data-dot="' + i + '" aria-label="Slide ' + (i + 1) + '" class="h-1.5 rounded-full transition-all '
+                + (i === 0 ? 'w-4 ' + warnaDot : 'w-1.5 bg-[#cbd5e1]') + '"></button>').join('')
+            + '</div>';
+    } else {
+        isi = kartu[0];
+    }
 
     return '<div class="mb-5">'
         + '<h2 class="mb-2.5 text-[13px] font-semibold tracking-tight text-[#334155]">' + esc(judul) + '</h2>'
         + isi
         + '</div>';
+}
+
+function perbaruiDot(slider, indeks) {
+    const warna = slider.dataset.dotWarna || 'bg-[#f97316]';
+    wadah.querySelectorAll('[data-dot]').forEach((dot, i) => {
+        dot.className = 'h-1.5 rounded-full transition-all ' + (i === indeks ? 'w-4 ' + warna : 'w-1.5 bg-[#cbd5e1]');
+    });
+}
+
+function langkahSlide(slider) {
+    const slides = slider.querySelectorAll('[data-slide-item]');
+    if (slides.length < 2) return slider.clientWidth;
+    return slides[1].offsetLeft - slides[0].offsetLeft;
 }
 
 function pillHari() {
@@ -432,11 +464,31 @@ function tick() {
 
 if (wadah) {
     wadah.addEventListener('click', event => {
+        const dot = event.target.closest('[data-dot]');
+        if (dot) {
+            const slider = wadah.querySelector('[data-slider="aktif"]');
+            if (slider) {
+                const slide = slider.querySelectorAll('[data-slide-item]')[Number(dot.dataset.dot)];
+                if (slide) slide.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                perbaruiDot(slider, Number(dot.dataset.dot));
+            }
+            return;
+        }
+
         const btn = event.target.closest('[data-hari]');
         if (!btn) return;
         state.hari = btn.dataset.hari;
         render();
     });
+
+    wadah.addEventListener('scroll', event => {
+        const slider = event.target.closest?.('[data-slider="aktif"]');
+        if (!slider) return;
+        const jumlah = slider.querySelectorAll('[data-slide-item]').length;
+        if (!jumlah) return;
+        const indeks = Math.max(0, Math.min(jumlah - 1, Math.round(slider.scrollLeft / langkahSlide(slider))));
+        perbaruiDot(slider, indeks);
+    }, true);
 }
 
 tick();
