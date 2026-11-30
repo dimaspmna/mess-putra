@@ -11,6 +11,56 @@ const SHOLAT = [
     { kunci: 'isya', label: 'Isya', dataKunci: 'Isya' }
 ];
 
+const IKON = {
+    sholat: '<path d="M3 21h18"/><path d="M7 21v-9h10v9"/><path d="M8 12c0-2.8 1.8-5 4-5s4 2.2 4 5"/><path d="M12 7V5M11 5h2"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M4 21V10h2v11M5 10V7M4.3 7h1.4"/><path d="M18 21V10h2v11M19 10V7M18.3 7h1.4"/>',
+    piket: '<path d="M12 3v2"/><path d="M7 5h10"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="m9 11 2 2 4-4"/>',
+    masak: '<path d="M3 11h18"/><path d="M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5"/><path d="M8 8V6M12 8V5M16 8V6"/>',
+    jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    kalender: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
+};
+
+// Warna kartu dan teks mengikuti status, bukan jenis jadwal.
+const STATUS_TEMA = {
+    belum_mulai: {
+        ikon: 'bg-[#f1f5f9] text-[#64748b]',
+        card: 'border-[#e2e8f0] bg-[#f8fafc]',
+        judul: 'text-[#475569]',
+        nilai: 'text-[#64748b]',
+        pemisah: 'border-[#e8edf3]'
+    },
+    ongoing: {
+        ikon: 'bg-[#dbeafe] text-[#1d4ed8]',
+        card: 'border-[#bfdbfe] bg-[#f5f9ff]',
+        judul: 'text-[#1e40af]',
+        nilai: 'text-[#2563eb]',
+        pemisah: 'border-[#dbeafe]'
+    },
+    akan_datang: {
+        ikon: 'bg-[#ffedd5] text-[#c2410c]',
+        card: 'border-[#fed7aa] bg-[#fffaf5]',
+        judul: 'text-[#9a3412]',
+        nilai: 'text-[#ea580c]',
+        pemisah: 'border-[#ffedd5]'
+    },
+    passed: {
+        ikon: 'bg-[#d1fae5] text-[#047857]',
+        card: 'border-[#a7f3d0] bg-[#f6fefb]',
+        judul: 'text-[#065f46]',
+        nilai: 'text-[#059669]',
+        pemisah: 'border-[#d1fae5]'
+    }
+};
+
+function ikon(nama, kelas) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        + 'stroke-linecap="round" stroke-linejoin="round" class="' + kelas + '" aria-hidden="true">'
+        + (IKON[nama] || IKON.kalender) + '</svg>';
+}
+
+function tema(status) {
+    return STATUS_TEMA[status] || STATUS_TEMA.belum_mulai;
+}
+
 function esc(nilai) {
     return String(nilai ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
@@ -48,6 +98,10 @@ function indeksHari(hari) {
     return i === -1 ? 0 : i;
 }
 
+function hariBesok() {
+    return HARI[(indeksHari(HAL.hariIni) + 1) % 7];
+}
+
 function statusHari(hari) {
     const a = indeksHari(hari);
     const b = indeksHari(HAL.hariIni);
@@ -63,6 +117,11 @@ const state = {
 };
 
 const wadah = document.getElementById('app');
+
+function menitKe(menit) {
+    const n = Math.max(0, Math.round(menit));
+    return String(Math.floor(n / 60) % 24).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+}
 
 function itemSholat(hari) {
     const tanggal = tanggalDariHari(hari);
@@ -89,18 +148,12 @@ function itemSholat(hari) {
     });
 }
 
-function menitKe(menit) {
-    const n = Math.max(0, Math.round(menit));
-    return String(Math.floor(n / 60) % 24).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
-}
-
 function itemPiket(hari) {
     const orang = ((((DATA.jadwal || {}).piket) || {})[hari]) || [];
     return [{
         id: 'piket',
         tipe: 'piket',
         judul: 'Piket Kebersihan',
-        sub: 'Mess Putra',
         mulai: '05:00',
         akhir: '08:00',
         menitMulai: menitDari('05:00'),
@@ -142,18 +195,12 @@ function semuaItem(hari) {
 }
 
 function jadwalBerikutnyaGlobal() {
-    const hariIni = HAL.hariIni;
-    const hariIniItems = semuaItem(hariIni);
-    const berikutnyaHariIni = hariIniItems.find(item => {
-        if (state.menit < item.menitMulai) return true;
-        return false;
-    });
-    if (berikutnyaHariIni) return { hari: hariIni, id: berikutnyaHariIni.id, mulai: berikutnyaHariIni.menitMulai };
+    const hariIniItems = semuaItem(HAL.hariIni);
+    const berikutnyaHariIni = hariIniItems.find(item => state.menit < item.menitMulai);
+    if (berikutnyaHariIni) return { hari: HAL.hariIni, id: berikutnyaHariIni.id, mulai: berikutnyaHariIni.menitMulai };
 
-    const idxBesok = (indeksHari(hariIni) + 1) % 7;
-    const hariBesok = HARI[idxBesok];
-    const besokItems = semuaItem(hariBesok);
-    if (besokItems.length > 0) return { hari: hariBesok, id: besokItems[0].id, mulai: besokItems[0].menitMulai };
+    const besokItems = semuaItem(hariBesok());
+    if (besokItems.length > 0) return { hari: hariBesok(), id: besokItems[0].id, mulai: besokItems[0].menitMulai };
     return null;
 }
 
@@ -177,112 +224,119 @@ function menitMenuju(item, hari) {
     return (selisihHari * 1440) + item.menitMulai - state.menit;
 }
 
+/**
+ * Jadwal aktif = sedang berlangsung hari ini + satu jadwal berikutnya.
+ * Secara default jadwal besok hanya dipakai bila hari ini sudah habis.
+ * Opsi besokSetelahMenit dipakai piket: besok baru diberitahu setelah jam tersebut.
+ */
+function jadwalAktif(itemsHariIni, itemsBesok, opsi = {}) {
+    const hasil = itemsHariIni
+        .filter(item => state.menit >= item.menitMulai && state.menit < item.menitAkhir)
+        .map(item => ({ item, hari: HAL.hariIni, status: 'ongoing', sisa: 0 }));
+
+    const berikutnyaHariIni = itemsHariIni.find(item => item.menitMulai > state.menit);
+    if (berikutnyaHariIni) {
+        hasil.push({
+            item: berikutnyaHariIni,
+            hari: HAL.hariIni,
+            status: 'akan_datang',
+            sisa: berikutnyaHariIni.menitMulai - state.menit
+        });
+    } else {
+        const ambilBesok = state.menit >= (opsi.besokSetelahMenit ?? 0);
+        if (ambilBesok && itemsBesok.length > 0) {
+            hasil.push({
+                item: itemsBesok[0],
+                hari: hariBesok(),
+                status: 'akan_datang',
+                sisa: menitMenuju(itemsBesok[0], hariBesok())
+            });
+        }
+    }
+
+    return hasil.slice(0, 3);
+}
+
 function badge(status) {
+    const dasar = 'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1';
     if (status === 'ongoing') {
-        return '<span class="inline-flex items-center gap-1.5 rounded-full bg-[#1d4ed8] px-2.5 py-1 text-[11px] font-semibold text-white">'
-            + '<span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-white"></span></span>'
-            + 'Berlangsung</span>';
+        return '<span class="' + dasar + ' bg-[#dbeafe] text-[#1d4ed8] ring-[#bfdbfe]">'
+            + '<span class="relative flex h-1.5 w-1.5">'
+            + '<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3b82f6] opacity-60"></span>'
+            + '<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#3b82f6]"></span>'
+            + '</span>Berlangsung</span>';
     }
     if (status === 'passed') {
-        return '<span class="inline-flex items-center rounded-full bg-[#059669] px-2.5 py-1 text-[11px] font-semibold text-white">Selesai</span>';
+        return '<span class="' + dasar + ' bg-[#d1fae5] text-[#047857] ring-[#a7f3d0]">Selesai</span>';
     }
     if (status === 'akan_datang') {
-        return '<span class="inline-flex items-center rounded-full bg-[#ea580c] px-2.5 py-1 text-[11px] font-semibold text-white">Akan datang</span>';
+        return '<span class="' + dasar + ' bg-[#ffedd5] text-[#c2410c] ring-[#fed7aa]">Akan datang</span>';
     }
-    return '<span class="inline-flex items-center rounded-full bg-[#475569] px-2.5 py-1 text-[11px] font-semibold text-white">Belum mulai</span>';
+    return '<span class="' + dasar + ' bg-[#f1f5f9] text-[#64748b] ring-[#e2e8f0]">Belum mulai</span>';
 }
 
-function cardClass(status) {
-    if (status === 'ongoing') return 'border-[#bfdbfe] bg-[#f8fbff]';
-    if (status === 'passed') return 'border-[#e2e8f0] bg-[#ffffff]';
-    if (status === 'akan_datang') return 'border-[#fed7aa] bg-[#fffaf5]';
-    return 'border-[#e2e8f0] bg-[#ffffff]';
-}
-
-function teksClass(status, utama) {
-    if (status === 'ongoing') return utama ? 'text-[#1e40af]' : 'text-[#2563eb]';
-    if (status === 'passed') return utama ? 'text-[#334155]' : 'text-[#64748b]';
-    if (status === 'akan_datang') return utama ? 'text-[#9a3412]' : 'text-[#c2410c]';
-    return utama ? 'text-[#334155]' : 'text-[#64748b]';
-}
-
-function renderCard(item, hari, labelHari) {
-    let status = statusItem(item, hari);
-    if (status === 'belum_mulai' && labelHari) status = 'akan_datang';
-    const cls = cardClass(status);
-    const judul = labelHari ? item.judul + ' (' + labelHari + ')' : item.judul;
+function renderCard(item, hari, paksaStatus = null) {
+    const status = paksaStatus || statusItem(item, hari);
+    const t = tema(status);
     const sisa = status === 'akan_datang' ? menitMenuju(item, hari) : 0;
-    const hitungMundurTeks = status === 'akan_datang' && sisa > 0
-        ? '<p class="mt-0.5 text-[12px] font-medium text-[#c2410c]">' + esc(hitungMundur(sisa)) + '</p>'
+    const mundur = status === 'akan_datang' && sisa > 0
+        ? '<p class="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#ffedd5] px-2 py-1 text-[11px] font-medium text-[#c2410c]">'
+            + ikon('jam', 'h-3 w-3') + esc(hitungMundur(sisa)) + '</p>'
         : '';
     let isi = '';
 
     if (item.tipe === 'sholat') {
-        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed ' + teksClass(status, false) + '">'
-            + '<p>Muadzin: <span class="font-semibold ' + teksClass(status, true) + '">' + esc(item.muadzin || '-') + '</span></p>'
-            + '<p>Imam: <span class="font-semibold ' + teksClass(status, true) + '">' + esc(item.imam || '-') + '</span></p>'
+        isi = '<div class="grid grid-cols-2 gap-2 text-[12px] leading-relaxed">'
+            + '<p class="text-[#64748b]">Muadzin <span class="mt-0.5 block font-semibold ' + t.nilai + '">' + esc(item.muadzin || '-') + '</span></p>'
+            + '<p class="text-[#64748b]">Imam <span class="mt-0.5 block font-semibold ' + t.nilai + '">' + esc(item.imam || '-') + '</span></p>'
             + '</div>';
     } else if (item.tipe === 'piket') {
         const orang = (item.orang || []).filter(Boolean);
-        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed ' + teksClass(status, false) + '">'
-            + '<p><span class="font-semibold ' + teksClass(status, true) + '">' + esc(orang.length ? orang.join(', ') : '-') + '</span></p>'
-            + '</div>';
+        isi = '<p class="text-[12px] leading-relaxed text-[#64748b]">Petugas '
+            + '<span class="font-semibold ' + t.nilai + '">' + esc(orang.length ? orang.join(', ') : '-') + '</span></p>';
     } else if (item.tipe === 'masak') {
         const anggota = (item.anggota || []).filter(Boolean);
         const nasi = (item.nasi || []).filter(Boolean);
-        const ketua = item.ketua || '';
-        const semuaAnggota = [ketua].concat(anggota).filter(Boolean);
-        isi = '<div class="space-y-1.5 text-[14px] leading-relaxed ' + teksClass(status, false) + '">'
-            + '<p class="font-semibold ' + teksClass(status, true) + '">' + esc(item.sub || 'Kelompok') + '</p>'
-            + '<p>Anggota: <span class="font-semibold ' + teksClass(status, true) + '">' + esc(semuaAnggota.length ? semuaAnggota.join(', ') : '-') + '</span></p>'
-            + '<p class="pt-1">Masak Nasi: <span class="font-semibold ' + teksClass(status, true) + '">' + esc(nasi.length ? nasi.join(' dan ') : '-') + '</span></p>'
+        const semuaAnggota = [item.ketua || ''].concat(anggota).filter(Boolean);
+        isi = '<div class="space-y-1.5 text-[12px] leading-relaxed text-[#64748b]">'
+            + '<p class="font-semibold ' + t.nilai + '">' + esc(item.sub || 'Kelompok') + '</p>'
+            + '<p>Anggota <span class="font-semibold ' + t.nilai + '">' + esc(semuaAnggota.length ? semuaAnggota.join(', ') : '-') + '</span></p>'
+            + '<p>Masak nasi <span class="font-semibold ' + t.nilai + '">' + esc(nasi.length ? nasi.join(' dan ') : '-') + '</span></p>'
             + '</div>';
     }
 
-    return '<article class="rounded-xl border p-4 ' + cls + '">'
-        + '<div class="mb-3 flex items-start justify-between gap-3">'
+    return '<article class="rounded-2xl border p-3.5 card-shadow ' + t.card
+        + (status === 'ongoing' ? ' ring-1 ring-[#bfdbfe]' : '') + '">'
+        + '<div class="flex items-start gap-3">'
+        + '<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ' + t.ikon + '">' + ikon(item.tipe, 'h-[18px] w-[18px]') + '</span>'
+        + '<div class="min-w-0 flex-1">'
+        + '<div class="flex items-start justify-between gap-2">'
         + '<div class="min-w-0">'
-        + '<p class="text-[15px] font-semibold ' + teksClass(status, true) + '">' + esc(judul) + '</p>'
-        + '<p class="mt-1 text-[13px] font-medium ' + teksClass(status, false) + '">' + esc(item.mulai) + ' - ' + esc(item.akhir) + ' WIB</p>'
-        + hitungMundurTeks
+        + '<p class="text-[14px] font-semibold leading-snug ' + t.judul + '">' + esc(item.judul) + '</p>'
+        + '<p class="mt-1 inline-flex items-center gap-1.5 rounded-md bg-white/80 px-1.5 py-0.5 text-[12px] font-medium text-[#475569] ring-1 ring-black/[0.04]">'
+        + ikon('jam', 'h-3 w-3') + esc(item.mulai) + ' - ' + esc(item.akhir) + ' WIB</p>'
         + '</div>'
         + badge(status)
         + '</div>'
-        + isi
+        + mundur
+        + '</div>'
+        + '</div>'
+        + (isi ? '<div class="mt-3 border-t pt-2.5 ' + t.pemisah + '">' + isi + '</div>' : '')
         + '</article>';
 }
 
-function bannerJadwalBerikutnya(hari, items) {
-    if (statusHari(hari) !== 'today') return '';
-    const mendatang = items
-        .map(item => ({ item, status: statusItem(item, hari) }))
-        .filter(x => x.status === 'akan_datang')
-        .sort((a, b) => a.item.menitMulai - b.item.menitMulai)[0];
+function renderAktif(entries) {
+    const utama = entries[0];
+    const statusTeks = utama ? (utama.status === 'ongoing' ? 'Berlangsung' : 'Akan Datang') : '';
+    const judul = utama ? 'Jadwal ' + statusTeks + ' (' + utama.hari + ')' : 'Jadwal Aktif';
+    const isi = entries.length
+        ? '<div class="space-y-3">' + entries.map(entry => renderCard(entry.item, entry.hari, entry.status)).join('') + '</div>'
+        : '<div class="rounded-2xl border border-dashed border-[#dfe5ec] bg-white/70 px-4 py-6 text-center text-[12px] text-[#64748b]">Belum ada jadwal aktif hari ini.</div>';
 
-    if (!mendatang) return '';
-
-    const item = mendatang.item;
-    const sisa = item.menitMulai - state.menit;
-    return '<div class="mb-4 rounded-xl border-l-[3px] border-[#ff5900] bg-[#fff7ed] px-3 py-3 fade-up">'
-        + '<p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#c2410c]">Jadwal Selanjutnya</p>'
-        + '<div class="mt-2 flex items-start justify-between gap-3">'
-        + '<div>'
-        + '<p class="text-[14px] font-semibold text-[#0f172a]">' + esc(item.judul) + '</p>'
-        + '<p class="mt-0.5 text-[12px] text-[#64748b]">' + esc(deskripsiSingkat(item)) + '</p>'
-        + '</div>'
-        + '<div class="shrink-0 text-right">'
-        + '<p class="text-[13px] font-semibold tabular-nums text-[#0f172a]">' + esc(item.mulai) + ' WIB</p>'
-        + '<p class="mt-0.5 text-[11px] text-[#c2410c]">' + esc(hitungMundur(sisa)) + '</p>'
-        + '</div>'
-        + '</div>'
+    return '<div class="mb-5">'
+        + '<h2 class="mb-2.5 text-[13px] font-semibold tracking-tight text-[#334155]">' + esc(judul) + '</h2>'
+        + isi
         + '</div>';
-}
-
-function deskripsiSingkat(item) {
-    if (item.tipe === 'sholat') return 'Imam: ' + (item.imam || '-') + ' · Muadzin: ' + (item.muadzin || '-');
-    if (item.tipe === 'piket') return (item.orang || []).join(', ') || '-';
-    if (item.tipe === 'masak') return 'Ketua: ' + (item.ketua || '-') + ' · Nasi: ' + ((item.nasi || []).join(', ') || '-');
-    return '';
 }
 
 function pillHari() {
@@ -290,16 +344,17 @@ function pillHari() {
         + HARI.map(hari => {
             const aktif = hari === state.hari;
             const cls = aktif
-                ? 'bg-[#0f172a] text-white'
-                : 'bg-[#f1f5f9] text-[#64748b] hover:bg-[#e2e8f0]';
-            return '<button type="button" data-hari="' + esc(hari) + '" class="shrink-0 rounded-full px-4 py-2 text-[12px] font-medium transition ' + cls + '">'
-                + esc(hari) + '</button>';
+                ? 'border-transparent bg-gradient-to-br from-[#ff7a2f] to-[#ff5900] text-white shadow-[0_8px_16px_-8px_rgba(255,89,0,.85)]'
+                : 'border-[#e6eaf0] bg-white text-[#64748b] hover:border-[#ffc9ac] hover:text-[#c2410c]';
+            return '<button type="button" data-hari="' + esc(hari) + '" class="shrink-0 rounded-xl border px-3.5 py-2 text-[12px] font-medium transition-all ' + cls + '">'
+                + esc(hari)
+                + '</button>';
         }).join('')
         + '</div>';
 }
 
 function judulHalaman(judul, sub) {
-    return '<div class="mb-3">'
+    return '<div class="mb-4">'
         + '<h1 class="text-[20px] font-semibold tracking-tight text-[#0F172A]">' + esc(judul) + '</h1>'
         + (sub ? '<p class="mt-0.5 text-[12px] text-[#64748B]">' + esc(sub) + '</p>' : '')
         + '</div>';
@@ -307,72 +362,50 @@ function judulHalaman(judul, sub) {
 
 function renderList(items, hari, kosongPesan) {
     if (!items.length) {
-        return '<div class="rounded-xl border border-dashed border-[#e2e8f0] bg-[#f8fafc] px-4 py-8 text-center text-[12px] text-[#64748b]">' + esc(kosongPesan) + '</div>';
+        return '<div class="rounded-2xl border border-dashed border-[#dfe5ec] bg-white/70 px-4 py-8 text-center">'
+            + '<span class="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#f1f5f9] text-[#94a3b8]">' + ikon('kalender', 'h-4 w-4') + '</span>'
+            + '<p class="text-[12px] text-[#64748b]">' + esc(kosongPesan) + '</p>'
+            + '</div>';
     }
     return '<div class="space-y-3">' + items.map(item => renderCard(item, hari)).join('') + '</div>';
 }
 
 function renderHome() {
     const items = semuaItem(state.hari);
-    let html = judulHalaman('Semua Jadwal (' + state.hari + ')', '')
-        + pillHari();
+    const besok = hariBesok();
 
-    if (statusHari(state.hari) === 'today') {
-        const akanDatangHariIni = items.filter(item => statusItem(item, state.hari) === 'akan_datang');
-        let berikutnya = [];
-
-        if (akanDatangHariIni.length > 0) {
-            berikutnya = [{ item: akanDatangHariIni[0], hari: state.hari }];
-        } else {
-            const idxBesok = (indeksHari(state.hari) + 1) % 7;
-            const hariBesok = HARI[idxBesok];
-            const itemsBesok = semuaItem(hariBesok);
-            const akanDatangBesok = itemsBesok.filter(item => statusItem(item, hariBesok) !== 'passed');
-            if (akanDatangBesok.length > 0) {
-                berikutnya = [{ item: akanDatangBesok[0], hari: hariBesok }];
-            }
-        }
-
-        if (berikutnya.length > 0 && berikutnya[0].hari !== state.hari) {
-            html += '<div class="mb-4 space-y-3">'
-                + berikutnya.map(x => renderCard(x.item, x.hari, x.hari)).join('')
-                + '</div>';
-        }
-
-        html += '<div class="mb-2 flex items-center justify-between">'
-            + '<p class="text-[13px] font-medium text-[#0f172a]">Jadwal Hari ' + esc(state.hari) + '</p>'
-            + '<span class="text-[12px] text-[#64748b]">' + items.length + ' jadwal</span>'
-            + '</div>'
-            + renderList(items, state.hari, 'Tidak ada jadwal untuk hari ini.');
-    } else {
-        html += renderList(items, state.hari, 'Tidak ada jadwal untuk hari ini.');
-    }
-
-    return html;
+    return judulHalaman('Semua Jadwal', 'Pantau jadwal terdekat, lalu pilih hari di bawah')
+        + renderAktif(jadwalAktif(semuaItem(HAL.hariIni), semuaItem(besok)))
+        + pillHari()
+        + '<div class="mb-2.5 flex items-center justify-between">'
+        + '<p class="text-[13px] font-semibold text-[#0f172a]">Jadwal Hari ' + esc(state.hari) + '</p>'
+        + '<span class="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-[#64748b] ring-1 ring-[#e6eaf0]">' + items.length + ' jadwal</span>'
+        + '</div>'
+        + renderList(items, state.hari, 'Tidak ada jadwal untuk hari ini.');
 }
 
 function renderPiket() {
-    const items = itemPiket(state.hari);
-    return judulHalaman('Piket Kebersihan', 'Jadwal piket Mess Putra hari ' + state.hari)
+    const besok = hariBesok();
+    return judulHalaman('Piket Kebersihan', 'Jadwal piket harian')
+        + renderAktif(jadwalAktif(itemPiket(HAL.hariIni), itemPiket(besok), { besokSetelahMenit: 19 * 60 + 30 }))
         + pillHari()
-        + bannerJadwalBerikutnya(state.hari, items)
-        + renderList(items, state.hari, 'Tidak ada jadwal piket untuk hari ini.');
+        + renderList(itemPiket(state.hari), state.hari, 'Tidak ada jadwal piket untuk hari ini.');
 }
 
 function renderSholat() {
-    const items = itemSholat(state.hari);
-    return judulHalaman('Jadwal Sholat', 'Imam dan muadzin hari ' + state.hari)
+    const besok = hariBesok();
+    return judulHalaman('Jadwal Sholat', 'Imam dan muadzin setiap hari')
+        + renderAktif(jadwalAktif(itemSholat(HAL.hariIni), itemSholat(besok)))
         + pillHari()
-        + bannerJadwalBerikutnya(state.hari, items)
-        + renderList(items, state.hari, 'Tidak ada jadwal sholat untuk hari ini.');
+        + renderList(itemSholat(state.hari), state.hari, 'Tidak ada jadwal sholat untuk hari ini.');
 }
 
 function renderMasak() {
-    const items = itemMasak(state.hari);
-    return judulHalaman('Jadwal Masak', 'Masak harian dan masak nasi hari ' + state.hari)
+    const besok = hariBesok();
+    return judulHalaman('Jadwal Masak', 'Masak harian dan masak nasi')
+        + renderAktif(jadwalAktif(itemMasak(HAL.hariIni), itemMasak(besok)))
         + pillHari()
-        + bannerJadwalBerikutnya(state.hari, items)
-        + renderList(items, state.hari, 'Tidak ada jadwal masak untuk hari ini.');
+        + renderList(itemMasak(state.hari), state.hari, 'Tidak ada jadwal masak untuk hari ini.');
 }
 
 function render() {

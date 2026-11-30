@@ -1,38 +1,30 @@
-TATA TERTIB & KEBERSIHAN MESS PUTRA
-1. Piket Kebersihan Lingkungan Mess
-Waktu Pelaksanaan: Setiap hari pukul 05.00 – 08.00 WIB sesuai jadwal kelompok piket harian.
+### TATA TERTIB & KEBERSIHAN MESS PUTRA
 
-Area Tanggung Jawab Piket (Area Bersama):
+**1. Piket Kebersihan (05.00 – 08.00 WIB)**
 
-- Menyapu dan mengepel lantai ruang tengah, lorong, teras, dan area dapur.
-- Mengumpulkan dan membuang sampah dari tong sampah area bersama ke tempat pembuangan utama sebelum penuh/bau.
-- Merapikan sepatu/sandal di rak depan dan memastikan barang di ruang bersama tertata rapi.
-- Memastikan lampu teras/ruang bersama dan peralatan elektronik tidak terpakai dalam keadaan mati di pagi hari.
-- Tanggung Jawab Kamar Pribadi: Kebersihan, kerapian tempat tidur, serta sampah di dalam kamar sepenuhnya menjadi tanggung jawab masing-masing penghuni kamar (tidak termasuk tugas tim piket harian).
+* **Area Bersama:** Sapu & pel ruang tengah, lorong, teras, dan dapur; buang sampah; rapikan rak sepatu; serta matikan lampu/elektronik yang tidak dipakai.
+* **Kamar Pribadi:** Kebersihan dan kerapian kamar sepenuhnya tanggung jawab masing-masing penghuni.
 
-2. Aturan Area Dapur & Ruang Makan
-- Cuci Langsung: Piring, gelas, sendok, wajan, dan alat masak yang sudah dipakai wajib langsung dicuci bersih setelah digunakan (dilarang menumpuk cucian kotor di wastafel).
-- Kebersihan Kompor & Meja: Segera lap meja makan, area kompor, dan tumpahan kuah/minyak setelah selesai memasak atau makan.
-- Penyimpanan Bahan & Makanan: Simpan sisa makanan dalam wadah tertutup; jangan membiarkan makanan basi menumpuk di dapur maupun di meja makan.
-- Sampah Sisa Makanan: sisa makanan buang langsung ke tempat sampah agar tidak bau.
-- Gas & Listrik: Pastikan regulator/kompor dalam keadaan mati sempurna serta cabut kabel rice cooker atau alat listrik dapur jika sudah tidak digunakan.
+**2. Dapur & Ruang Makan**
 
-3. Aturan Kamar Mandi / WC
-- Dilarang Meninggalkan Barang Pribadi: Jangan meninggalkan sabun batangan, sampo, sikat gigi, handuk basah, atau pakaian kotor di dalam kamar mandi setelah selesai mandi.
-- Buang bungkus sampo/sabun saset, tisu, atau sampah lainnya ke tempat sampah di luar WC (dilarang membuang sampah ke dalam kloset atau saluran pembuangan lantai).
-- Kebersihan Lantai & Kloset: Siram kloset hingga benar-benar bersih setelah digunakan dan bilas busa sabun di lantai agar tidak licin dan berkerak.
-- Hemat Air & Listrik: Pastikan keran air tertutup rapat dan matikan lampu kamar mandi saat keluar.
+* **Cuci Langsung:** Piring, gelas, dan alat masak wajib langsung dicuci setelah dipakai (jangan ditumpuk di wastafel).
+* **Bersihkan Area:** Lap meja makan dan kompor setelah dipakai, serta buang sisa makanan langsung ke tempat sampah.
+* **Makanan & Alat:** Simpan sisa makanan di wadah tertutup (jangan dibiarkan basi), pastikan kompor mati, dan cabut *rice cooker* jika tidak digunakan.
 
-4. Penggunaan Mesin Cuci (Sistem Claim List)
-- Wajib Claim List di Grup: Karena mesin cuci digunakan bersama, penghuni yang ingin mencuci wajib melakukan claim list di grup WhatsApp terlebih dahulu dengan format nama, sesi, dan estimasi jam pemakaian.
+**3. Kamar Mandi / WC**
 
-Contoh format chat di grup:
-List Mesin Cuci Hari Ini:
-Sesi 1 (05.00 – 08.00): Dimas
-Sesi 2 (12.00 – 13.00): Zaka
-Sesi 3 (16.00 – 18.00): Arvan
-Sesi 4 (18.00 – 20.00): Faishal
+* **Tanpa Barang Tertinggal:** Jangan tinggalkan alat mandi (sabun, sampo, sikat gigi), handuk, atau baju kotor di dalam WC.
+* **Bebas Sampah:** Buang bungkus saset/sampah ke tong sampah luar WC (jangan dibuang ke kloset/saluran lantai).
+* **Bersih & Hemat:** Siram kloset hingga bersih, bilas busa sabun di lantai, tutup rapat keran, dan matikan lampu saat keluar.
 
-Tepat Waktu: Gunakan mesin cuci sesuai jam yang sudah di-claim dan segera angkat jemuran setelah proses pengeringan selesai agar tidak menghambat antrean sesi berikutnya.
+**4. Mesin Cuci (Sistem Claim List)**
 
-Jaga Kondisi Mesin: Periksa saku celana/baju sebelum dicuci (pastikan tidak ada koin, kunci, atau tisu tertinggal).
+* **Wajib Claim di Grup:** Tulis nama dan sesi pemakaian di grup sebelum mencuci.
+> **Contoh Format:**
+> *List Mesin Cuci Hari Ini:*
+> *Sesi 1 (05.00 – 08.00): Dimas*
+> *Sesi 2 (12.00 – 13.00): Zaka*
+> *Sesi 3 (16.00 – 18.00): Arvan*
+> *Sesi 4 (18.00 – 20.00): Faishal*
+
+* **Disiplin & Cek Saku:** Gunakan sesuai jadwal, segera angkat cucian setelah selesai, dan pastikan saku baju/celana kosong dari koin, kunci, atau tisu sebelum dicuci.

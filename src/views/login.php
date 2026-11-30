@@ -12,7 +12,7 @@ $jsonMentah = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JS
     <div class="mx-auto mt-4 max-w-[360px] rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm">
         <div class="mb-5">
             <p class="text-[18px] font-semibold tracking-tight text-[#0F172A]">Login Admin</p>
-            <p class="mt-1 text-[12px] leading-relaxed text-[#64748B]">Masuk untuk mengubah jadwal Mess Putra.</p>
+            <p class="mt-1 text-[12px] leading-relaxed text-[#64748B]">Masuk untuk mengubah data jadwal.</p>
         </div>
         <?php if ($notifikasi['jenis'] === 'gagal'): ?>
             <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-[12px] text-red-700">

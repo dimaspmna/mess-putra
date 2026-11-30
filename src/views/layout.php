@@ -43,14 +43,22 @@ $menu = [
     </script>
     <link rel="stylesheet" href="/assets/app.css?v=<?= filemtime(__DIR__ . '/../../assets/app.css') ?: '1' ?>">
 </head>
-<body class="min-h-screen bg-[#ffffff] text-[#0f172a] antialiased">
-    <main class="mx-auto min-h-screen w-full max-w-[440px] bg-[#ffffff] pb-24">
-        <header class="bg-[#ff5900] px-4 py-3 text-white">
-            <div class="flex items-center justify-between gap-3">
-                <p class="text-[16px] font-semibold leading-tight text-white">Mess Putra</p>
-                <p id="jam-live" class="text-[20px] font-bold leading-none tabular-nums text-white">--:--:--</p>
+<body class="min-h-screen bg-[#eef1f6] text-[#0f172a] antialiased">
+    <main class="app-shell mx-auto min-h-screen w-full max-w-[440px] pb-24 shadow-[0_0_60px_-30px_rgba(15,23,42,.35)]">
+        <header class="relative overflow-hidden rounded-b-[26px] bg-gradient-to-br from-[#ff7a2f] via-[#ff5900] to-[#ea4a00] px-4 py-4 text-white shadow-[0_12px_30px_-18px_rgba(255,89,0,.9)]">
+            <div class="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full border border-white/15"></div>
+            <div class="pointer-events-none absolute right-8 -top-16 h-28 w-28 rounded-full bg-white/10 blur-xl"></div>
+            <div class="relative flex items-center justify-between gap-3">
+                <div>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80">Jadwal Harian</p>
+                    <p class="mt-0.5 text-[17px] font-semibold leading-tight text-white">Mess Putra</p>
+                </div>
+                <p id="jam-live" class="rounded-xl bg-white/15 px-2.5 py-1.5 text-[18px] font-bold leading-none tabular-nums text-white backdrop-blur-sm">--:--:--</p>
             </div>
-            <p class="mt-1 text-[12px] text-white/90"><?= e($tanggalTampil) ?></p>
+            <p class="relative mt-2 inline-flex items-center gap-1.5 text-[11px] text-white/90">
+                <?= ikon('kalender', 'h-3.5 w-3.5') ?>
+                <?= e($tanggalTampil) ?>
+            </p>
         </header>
 
         <section class="px-4 pt-4">
@@ -74,14 +82,14 @@ $menu = [
     </main>
 
     <?php if ($halamanNav): ?>
-    <nav class="fixed bottom-0 left-1/2 z-30 w-full max-w-[440px] -translate-x-1/2 border-t border-[#e2e8f0] bg-[#ffffff]">
-        <div class="grid grid-cols-5">
+    <nav class="fixed bottom-0 left-1/2 z-30 w-full max-w-[440px] -translate-x-1/2 border-t border-[#e8edf3] bg-white/90 shadow-[0_-10px_30px_-24px_rgba(15,23,42,.6)] backdrop-blur-md">
+        <div class="grid grid-cols-5 px-1.5 pb-1 pt-1.5">
             <?php foreach ($menu as $item): ?>
                 <?php $aktif = $page === $item['kunci']; ?>
                 <a href="<?= e($item['url']) ?>"
-                   class="flex flex-col items-center gap-1 py-2.5 transition <?= $aktif ? 'text-[#ff5900]' : 'text-[#64748b] hover:text-[#0f172a]' ?>">
-                    <?= ikon($item['ikon'], 'h-[20px] w-[20px]') ?>
-                    <span class="text-[11px] font-medium"><?= e($item['label']) ?></span>
+                   class="flex flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 transition <?= $aktif ? 'bg-[#fff1e8] text-[#ff5900]' : 'text-[#64748b] hover:bg-[#f8fafc] hover:text-[#0f172a]' ?>">
+                    <?= ikon($item['ikon'], 'h-[19px] w-[19px]') ?>
+                    <span class="text-[10px] font-medium"><?= e($item['label']) ?></span>
                 </a>
             <?php endforeach; ?>
         </div>
